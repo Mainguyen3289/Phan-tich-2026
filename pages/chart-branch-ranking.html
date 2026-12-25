@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Nhánh &amp; Nhân Sự 2026 - ElectroBI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+</head>
+<body class="detail-page-body">
+  <div class="detail-container">
+    <header class="detail-header">
+      <div>
+        <a href="../index.html" class="btn-action"><i data-lucide="arrow-left"></i> Về Trang Tổng Quan</a>
+        <h1 class="dash-title" style="margin-top:10px;">Xếp Hạng 8 Chi Nhánh &amp; 48 Chuyên Viên Kinh Doanh</h1>
+        <p class="dash-subtitle">Đối chiếu Doanh số thực hiện 12 tháng với Chỉ tiêu KPI năm 2026</p>
+      </div>
+      <div class="dash-filters">
+        <label class="filter-item">
+          <span>Chi nhánh:</span>
+          <select id="filter-cn" class="filter-select">
+            <option value="ALL">Tất cả (8 Chi nhánh)</option>
+          </select>
+        </label>
+        <label class="filter-item">
+          <span>Xếp loại KPI:</span>
+          <select id="filter-rating" class="filter-select">
+            <option value="ALL">Tất cả xếp loại</option>
+            <option value="Xuat sac">Xuất sắc (&ge; 110%)</option>
+            <option value="Dat KPI">Đạt KPI (95–109.9%)</option>
+            <option value="Can co gang">Cần cố gắng (80–94.9%)</option>
+            <option value="Khong dat">Không đạt (&lt; 80%)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Xếp Hạng 8 Chi Nhánh</h2>
+        </div>
+        <div id="detail-branch-chart"></div>
+      </section>
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Top 10 Nhân Viên Kinh Doanh</h2>
+        </div>
+        <div id="detail-staff-chart"></div>
+      </section>
+    </div>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">Bảng Chi Tiết 48 Chuyên Viên Kinh Doanh</h2>
+        <span id="staff-count-badge" class="pill-ok">48 nhân sự</span>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Mã NV</th>
+              <th>Họ Tên</th>
+              <th>Chi Nhánh</th>
+              <th class="text-right">Chỉ Tiêu Năm (VNĐ)</th>
+              <th class="text-right">Doanh Số 12T (VNĐ)</th>
+              <th class="text-right">Tỷ Lệ KPI</th>
+              <th>Xếp Loại</th>
+            </tr>
+          </thead>
+          <tbody id="staff-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="../js/chart-branch-ranking.js"></script>
+</body>
+</html>

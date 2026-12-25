@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Quản Trị Thiết Bị Điện Tử 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="js/shared-data.js"></script>
+</head>
+<body>
+  <div class="dash-shell">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <a href="index.html" class="dash-brand">
+        <div class="dash-brand-icon"><i data-lucide="cpu"></i></div>
+        <div>
+          <div class="dash-brand-title">ElectroBI 2026</div>
+          <div class="dash-brand-sub">8 Chi Nhánh · 40 SKU</div>
+        </div>
+      </a>
+
+      <div class="dash-nav-group">
+        <div class="dash-nav-label">Trang Tổng Quan (5 Khối)</div>
+        <ul class="dash-nav-list">
+          <li><a href="#block-kpi" class="dash-nav-link active"><i data-lucide="layout-grid"></i><span>1. KPI Tổng Quan</span></a></li>
+          <li><a href="#block-trend" class="dash-nav-link"><i data-lucide="trending-up"></i><span>2. Xu Hướng 12 Tháng</span></a></li>
+          <li><a href="#block-branches" class="dash-nav-link"><i data-lucide="award"></i><span>3. CN & Nhân Sự</span></a></li>
+          <li><a href="#block-sku-opex" class="dash-nav-link"><i data-lucide="pie-chart"></i><span>4. Thiết Bị & OPEX</span></a></li>
+          <li><a href="#block-table" class="dash-nav-link"><i data-lucide="table"></i><span>5. Bảng Tra Cứu</span></a></li>
+        </ul>
+      </div>
+
+      <div class="dash-nav-group">
+        <div class="dash-nav-label">Phân Tích Chuyên Sâu</div>
+        <ul class="dash-nav-list">
+          <li><a href="pages/chart-revenue-trend.html" class="dash-nav-link"><i data-lucide="line-chart"></i><span>Chi Tiết Xu Hướng 12T</span></a></li>
+          <li><a href="pages/chart-branch-ranking.html" class="dash-nav-link"><i data-lucide="users"></i><span>Chi Tiết CN & 48 Sales</span></a></li>
+          <li><a href="pages/chart-product-opex.html" class="dash-nav-link"><i data-lucide="package"></i><span>Chi Tiết 40 SKU & OPEX</span></a></li>
+          <li><a href="pages/table-excel-data.html" class="dash-nav-link"><i data-lucide="file-spreadsheet"></i><span>Kho Giao Dịch (1.920)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        Dữ liệu chuẩn hóa 01/01–31/12/2026<br>
+        Khớp 100% nguồn Excel · Chỉ tính đơn Hoàn thành
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      <!-- Topbar & Global Filters -->
+      <header class="dash-topbar">
+        <div>
+          <h1 class="dash-title">Báo Cáo Quản Trị Thiết Bị Điện Tử 2026</h1>
+          <p class="dash-subtitle">Tổng hợp 8 chi nhánh, 80 nhân sự, 40 SKU &amp; 1.920 giao dịch (chỉ cộng doanh thu đơn Hoàn thành)</p>
+        </div>
+        <div class="dash-filters">
+          <label class="filter-item">
+            <span>Tháng:</span>
+            <select id="global-month" class="filter-select">
+              <option value="ALL">Tất cả (12 Tháng)</option>
+            </select>
+          </label>
+          <label class="filter-item">
+            <span>Chi nhánh:</span>
+            <select id="global-branch" class="filter-select">
+              <option value="ALL">Tất cả (8 Chi nhánh)</option>
+            </select>
+          </label>
+          <button id="btn-reset-filters" class="btn-action">Đặt lại</button>
+        </div>
+      </header>
+
+      <!-- 3 Nhận Xét Điều Hành Cốt Lõi -->
+      <section class="insights-grid" aria-label="Nhận xét điều hành cốt lõi">
+        <article class="insight-card insight-success">
+          <div class="insight-title"><i data-lucide="trending-up"></i> 1. Vượt KPI 103.0% &amp; Bứt phá Nửa Cuối Năm</div>
+          <p class="insight-text">Doanh thu thuần đạt <strong>47.47 tỷ đ</strong> (vượt chỉ tiêu 46.10 tỷ), lợi nhuận ròng <strong>2.15 tỷ đ</strong> (biên 4.5%). Cao điểm rơi vào <strong>T09–T12</strong> (đỉnh T10 đạt 4.87 tỷ; T09 biên LN cao nhất 6.7%), trong khi <strong>T03</strong> tụt xuống 0.9% do 28 đơn Hủy/RMA.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-title"><i data-lucide="building-2"></i> 2. Đầu tàu CN05 &amp; Phân hóa Chi nhánh</div>
+          <p class="insight-text"><strong>CN05 (Nhật Tảo Q10)</strong> dẫn đầu doanh thu với <strong>7.92 tỷ đ</strong> (107.1% KPI), <strong>CN08 (Cần Thơ)</strong> đạt tỷ lệ hoàn thành cao nhất (<strong>109.1%</strong>). Có 3 chi nhánh chưa đạt 100% là <strong>CN04 (96.4%)</strong>, <strong>CN07 (96.5%)</strong> và <strong>CN02 (99.1%)</strong>.</p>
+        </article>
+        <article class="insight-card insight-warn">
+          <div class="insight-title"><i data-lucide="alert-triangle"></i> 3. Cảnh báo Tồn kho Gấp &amp; Tối ưu OPEX</div>
+          <p class="insight-text">Có <strong>4 SKU</strong> ở mức <code>CAN_NHAP_GAP</code> (&le;15): <strong>LK-TB01</strong> (còn 6), <strong>LK-IC02</strong> (còn 9), <strong>LK-PW01</strong> (còn 9), <strong>LK-MEM01</strong> (còn 12). Tổng OPEX <strong>7.14 tỷ đ</strong> (~15.0% doanh thu), tập trung lớn nhất ở Lương thưởng &amp; Thuê kho.</p>
+        </article>
+      </section>
+
+      <!-- KHỐI 1: KPI TỔNG QUAN -->
+      <section id="block-kpi" class="kpi-grid-4">
+        <div class="kpi-box">
+          <div class="kpi-head">
+            <span class="kpi-label">Đơn Hoàn Thành</span>
+            <div class="kpi-icon-wrap kpi-icon-blue"><i data-lucide="check-circle-2"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-orders">1,641</div>
+          <div class="kpi-foot" id="kpi-orders-sub">Hủy/RMA: <strong class="warn">186</strong> · Tổng GD: 1,920</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">
+            <span class="kpi-label">Doanh Thu Thuần</span>
+            <div class="kpi-icon-wrap kpi-icon-green"><i data-lucide="banknote"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-revenue">47.47 tỷ</div>
+          <div class="kpi-foot" id="kpi-revenue-sub">47,474,345,300 đ · LNG: 9.30 tỷ</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">
+            <span class="kpi-label">Lợi Nhuận Ròng</span>
+            <div class="kpi-icon-wrap kpi-icon-purple"><i data-lucide="wallet"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-netprofit">2.15 tỷ</div>
+          <div class="kpi-foot" id="kpi-netprofit-sub">Biên LN ròng: <strong class="up">4.5%</strong> · OPEX: 7.14 tỷ</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-head">
+            <span class="kpi-label">% Đạt KPI Doanh Thu</span>
+            <div class="kpi-icon-wrap kpi-icon-amber"><i data-lucide="target"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-progress">103.0%</div>
+          <div class="kpi-foot" id="kpi-progress-sub">Chỉ tiêu: 46,100,000,000 đ</div>
+        </div>
+      </section>
+
+      <!-- KHỐI 2: XU HƯỚNG 12 THÁNG (COMBO AREA / LINE) -->
+      <section id="block-trend" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">2. Xu Hướng 12 Tháng (T01–T12/2026): Doanh Thu vs OPEX vs Lợi Nhuận Ròng</h2>
+            <p class="section-sub">Biểu đồ Combo Area/Line (Đơn vị: Triệu VNĐ) — tự động cập nhật theo bộ lọc Chi nhánh</p>
+          </div>
+          <a href="pages/chart-revenue-trend.html" class="detail-link">Xem Chi Tiết <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <div id="chart-trend-12t"></div>
+      </section>
+
+      <!-- KHỐI 3: CHI NHÁNH & NHÂN SỰ -->
+      <section id="block-branches" class="grid-2">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">3A. Xếp Hạng 8 Chi Nhánh Theo Doanh Thu</h2>
+              <p class="section-sub">So sánh Thực hiện vs Chỉ tiêu năm 2026 (Triệu VNĐ)</p>
+            </div>
+            <a href="pages/chart-branch-ranking.html" class="detail-link">Xem Chi Tiết <i data-lucide="arrow-up-right"></i></a>
+          </div>
+          <div id="chart-branches-rank"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">3B. Top 8 Chuyên Viên Kinh Doanh Theo KPI</h2>
+              <p class="section-sub">Xếp hạng theo doanh số thực hiện 12 tháng (Triệu VNĐ)</p>
+            </div>
+            <a href="pages/chart-branch-ranking.html" class="detail-link">48 Nhân Sự <i data-lucide="arrow-up-right"></i></a>
+          </div>
+          <div id="chart-top-staff"></div>
+        </div>
+      </section>
+
+      <!-- KHỐI 4: THIẾT BỊ & OPEX -->
+      <section id="block-sku-opex" class="grid-2">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">4A. Tỷ Trọng 5 Nhóm SKU &amp; Cảnh Báo Tồn Kho</h2>
+              <p class="section-sub">Tỷ trọng doanh thu 40 SKU &amp; danh sách hàng sắp hết (&le; 40)</p>
+            </div>
+            <a href="pages/chart-product-opex.html" class="detail-link">Xem Chi Tiết <i data-lucide="arrow-up-right"></i></a>
+          </div>
+          <div id="chart-sku-groups"></div>
+          <div class="alert-list" id="inventory-alerts"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">4B. Cơ Cấu Chi Phí Vận Hành (OPEX)</h2>
+              <p class="section-sub">Phân bổ 5 khoản mục OPEX (tự động cập nhật theo Tháng / Chi nhánh)</p>
+            </div>
+            <a href="pages/chart-product-opex.html" class="detail-link">Xem Chi Tiết <i data-lucide="arrow-up-right"></i></a>
+          </div>
+          <div id="chart-opex-donut"></div>
+        </div>
+      </section>
+
+      <!-- KHỐI 5: BẢNG TRA CỨU GIAO DỊCH & XUẤT EXCEL -->
+      <section id="block-table" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">5. Bảng Tra Cứu Nhật Ký Giao Dịch (1.920 Giao Dịch)</h2>
+            <p class="section-sub">Lọc theo Tháng / Chi nhánh / Trạng thái và xuất tệp Excel (.xlsx) bằng SheetJS</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-export-excel" class="btn-action btn-action-primary"><i data-lucide="download"></i> Xuất Excel (SheetJS)</button>
+            <a href="pages/table-excel-data.html" class="detail-link">Mở Toàn Bảng <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>
+
+        <div class="dash-filters" style="margin-bottom:14px;">
+          <label class="filter-item">
+            <span>Trạng thái:</span>
+            <select id="table-status" class="filter-select">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="Hoan_thanh">Hoàn thành (1,641)</option>
+              <option value="Da_huy">Đã hủy (128)</option>
+              <option value="Bao_hanh_RMA">Bảo hành RMA (58)</option>
+              <option value="Dang_giao">Đang giao (93)</option>
+            </select>
+          </label>
+          <label class="filter-item" style="flex:1; min-width:220px;">
+            <i data-lucide="search" style="width:15px;height:15px;"></i>
+            <input type="text" id="table-search" class="filter-select" style="width:100%;" placeholder="Tìm mã GD, SKU, mã NV, kênh bán...">
+          </label>
+          <span id="table-count-info" style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);"></span>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Mã GD</th>
+                <th>Ngày</th>
+                <th>Tháng</th>
+                <th>Chi Nhánh</th>
+                <th>Mã NV</th>
+                <th>Mã SKU</th>
+                <th>Kênh Bán</th>
+                <th class="text-right">SL</th>
+                <th class="text-right">Thành Tiền (VNĐ)</th>
+                <th>Trạng Thái</th>
+              </tr>
+            </thead>
+            <tbody id="tx-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="table-pagination" style="padding:14px 0 0; border-top:none;">
+          <div id="tx-page-info" style="font-size:0.8rem; color:var(--text-muted); font-weight:600;"></div>
+          <div class="pagination-controls" id="tx-page-controls"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

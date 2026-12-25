@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiết Bị 40 SKU &amp; OPEX 2026 - ElectroBI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+</head>
+<body class="detail-page-body">
+  <div class="detail-container">
+    <header class="detail-header">
+      <div>
+        <a href="../index.html" class="btn-action"><i data-lucide="arrow-left"></i> Về Trang Tổng Quan</a>
+        <h1 class="dash-title" style="margin-top:10px;">Danh Mục 40 Thiết Bị (SKU) &amp; Cơ Cấu OPEX</h1>
+        <p class="dash-subtitle">Theo dõi tồn kho cuối năm, cảnh báo nhập hàng &amp; phân bổ chi phí vận hành 12 tháng</p>
+      </div>
+      <div class="dash-filters">
+        <label class="filter-item">
+          <span>Nhóm SKU:</span>
+          <select id="filter-sku-group" class="filter-select">
+            <option value="ALL">Tất cả 5 nhóm (40 SKU)</option>
+          </select>
+        </label>
+        <label class="filter-item">
+          <span>Tồn kho:</span>
+          <select id="filter-stock-status" class="filter-select">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="CAN_NHAP_GAP">Cần nhập gấp (&le; 15)</option>
+            <option value="THEO_DOI">Theo dõi (16–40)</option>
+            <option value="AN_TOAN">An toàn (&gt; 40)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Tỷ Trọng Doanh Thu 5 Nhóm Thiết Bị</h2>
+        </div>
+        <div id="detail-sku-chart"></div>
+      </section>
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Cơ Cấu Chi Phí OPEX 12 Tháng (7.14 Tỷ)</h2>
+        </div>
+        <div id="detail-opex-chart"></div>
+      </section>
+    </div>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">Bảng Đối Soát Nhập – Xuất – Tồn 40 Thiết Bị</h2>
+        <span id="sku-count-badge" class="pill-ok">40 SKU</span>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Mã SKU</th>
+              <th>Part Number</th>
+              <th>Nhóm Thiết Bị</th>
+              <th>Hãng SX</th>
+              <th>Tên Thiết Bị</th>
+              <th class="text-right">SL Xuất 12T</th>
+              <th class="text-right">Doanh Thu 12T</th>
+              <th class="text-right">Tồn Cuối Năm</th>
+              <th>Trạng Thái Tồn</th>
+            </tr>
+          </thead>
+          <tbody id="sku-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="../js/chart-product-opex.js"></script>
+</body>
+</html>
